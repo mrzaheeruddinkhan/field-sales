@@ -1,0 +1,70 @@
+rules_version = '2';
+// Who may see and change what. Paste this whole file in Firebase > Firestore Database > Rules.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function root() { return /databases/$(db)/documents; }
+    function signedIn() { return request.auth != null; }
+    function user() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function hasUser() { return signedIn() && exists(/databases/$(db)/documents/users/$(request.auth.uid)); }
+    function owner() { return signedIn() && get(/databases/$(db)/documents/meta/owner).data.uid == request.auth.uid; }
+    function active() { return hasUser() && user().on == true; }
+    function admin() { return owner() || (active() && user().adm == true); }
+    function member() { return owner() || active(); }
+    function me() { return user().emp; }
+    function boss(e) { return get(/databases/$(db)/documents/people/$(e)).data.m; }
+    // up to four levels: ASE > ASM > RSM > ZSM > NSM
+    function under(e) {
+      let a = boss(e);
+      return a != '' && (a == me() || under2(a));
+    }
+    function under2(e) {
+      let a = boss(e);
+      return a != '' && (a == me() || under3(a));
+    }
+    function under3(e) {
+      let a = boss(e);
+      return a != '' && (a == me() || (boss(a) != '' && boss(a) == me()));
+    }
+    function manages(e) { return admin() || (active() && under(e)); }
+    function works(e) { return admin() || (active() && (me() == e || under(e))); }
+    function sameTeam(e) { return active() && boss(e) != '' && boss(e) == boss(me()); }
+    function isAse() { return get(/databases/$(db)/documents/people/$(me())).data.r == 'ASE'; }
+    function manager() { return admin() || (active() && !isAse()); }
+
+    match /meta/owner {
+      allow get: if true;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+    match /logins/{id} {               // turns a user ID into its sign-in address
+      allow get: if true;
+      allow list, write: if admin();
+    }
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || admin());
+      allow list, write: if admin();
+    }
+    match /people/{id} { allow read: if member(); allow write: if admin(); }
+    match /cfg/{id}    { allow read: if member(); allow write: if admin(); }
+    match /dists/{id}  { allow read: if member(); allow create, update: if manager(); allow delete: if admin(); }
+    match /books/{emp} { allow read: if member(); allow create, update: if works(emp); allow delete: if admin(); }
+    match /logs/{emp}/b/{id} {
+      allow read: if works(emp) || sameTeam(emp);
+      allow create, update: if works(emp);
+      allow delete: if admin();
+    }
+    match /targets/{emp}/b/{id} { allow read: if works(emp); allow write: if admin(); }
+    match /actuals/{emp}/b/{id} { allow read: if works(emp); allow create, update: if manages(emp); }
+    match /money/{dist} {
+      allow read: if member();
+      // ASEs may only add stock entries; invoices, payments and claims are for managers
+      allow create: if manager() || (active() && request.resource.data.keys().hasOnly(['s']));
+      allow update: if manager() || (active() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s']));
+      allow delete: if admin();
+    }
+    match /photos/{id} {
+      allow get: if works(resource.data.emp);
+      allow create: if works(request.resource.data.emp) && request.resource.data.by == request.auth.uid;
+      allow delete: if admin();
+    }
+  }
+}

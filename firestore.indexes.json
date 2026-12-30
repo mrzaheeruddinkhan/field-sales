@@ -1,0 +1,2 @@
+{"indexes":[],"fieldOverrides":[
+{"collectionGroup":"b","fieldPath":"v","indexes":[]},{"collectionGroup":"books","fieldPath":"o","indexes":[]},{"collectionGroup":"photos","fieldPath":"img","indexes":[]}]}
