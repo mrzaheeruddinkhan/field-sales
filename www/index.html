@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Lee Cooper field sales</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-400.woff2)}@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-500.woff2)}@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-600.woff2)}@font-face{font-family:Outfit;font-weight:600;src:url(fonts/outfit-600.woff2)}
+:root{--bg:#fff;--ink:#10223a;--sky:#4fb3e8;--onsky:#10223a;--soft:#e6f4fc;--line:#c9dbe8;--mut:#4a5d73;--hot:#ff7a1a;--hott:#b34700}
+@supports(color:light-dark(red,blue)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1f9);--sky:light-dark(#4fb3e8,#14507a);--onsky:light-dark(#10223a,#fff);--soft:light-dark(#e6f4fc,#13283d);--line:light-dark(#c9dbe8,#2a4259);--mut:light-dark(#4a5d73,#a5b8ca);--hot:#ff7a1a;--hott:light-dark(#b34700,#ff9c55)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}h2{font-size:24px}h3{font-size:18px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.lnk{border:0;background:none;text-decoration:underline;padding:8px}button:disabled{opacity:.5}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+label{display:block;font-weight:500;font-size:15px}label input,label select,label textarea{margin-top:4px;font-weight:400}label.ck{display:flex;gap:10px;align-items:center;min-height:44px}label.ck input{margin:0}
+.mut{color:var(--mut);font-size:14px}.hot{color:var(--hott);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header,main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{background:var(--sky);color:var(--onsky);padding-top:max(14px,env(safe-area-inset-top));padding-bottom:18px}
+.in{max-width:1080px;margin:auto}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+header .mut{color:inherit}header button{background:transparent;border-color:currentColor}header select{width:auto;max-width:210px;background:transparent;border-color:currentColor}header option{color:#10223a;background:#fff}
+#hero .big{font-size:clamp(34px,8vw,52px)}#hero{margin-top:14px;display:grid;gap:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.figs b{display:block;font:600 26px/1.1 Outfit,Inter,sans-serif}
+.bar{height:10px;border-radius:5px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden}.bar i{display:block;height:100%;background:currentColor}.bar.w i{background:var(--hot)}
+#note{background:var(--hot);color:#10223a;padding:10px 16px;font-size:15px;font-weight:500}#note button{min-height:36px;margin-left:8px;background:#fff;color:#10223a}
+main{padding-top:22px;padding-bottom:110px}main .in>section{margin-bottom:32px}section>h2,section>.row{margin-bottom:10px}
+.it{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.it>div:first-child{flex:1}.it b{font-weight:600}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{border:0;border-radius:0;flex:1;max-width:160px;min-height:58px;padding:4px;font-size:14px;border-top:4px solid transparent}nav button[aria-current=page]{border-top-color:var(--hot)}
+dialog{width:min(620px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;border:0;border-radius:16px 16px 0 0;padding:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0b1726aa}
+@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+dialog form{padding:20px 16px;display:grid;gap:16px}dialog .foot{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;border-top:1px solid var(--line)}.foot .pri{flex:1}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 0;display:grid;gap:10px}legend{font:600 18px Outfit,Inter,sans-serif;padding-right:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.q{display:grid;grid-template-columns:1fr 44px 64px 44px;gap:6px;align-items:center}.q button{padding:0}.q input{text-align:center}
+.k{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.k .bar{grid-column:1/-1}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;padding:10px 8px;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mut);font-size:13px}
+.box{background:var(--soft);border-radius:12px;padding:16px;display:grid;gap:10px}
+#toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;display:none;align-items:center;justify-content:space-between;z-index:9}#toast button{color:inherit;min-height:36px}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+</style>
+<div id="note" hidden></div>
+<header><div class="in"><div class="row sp"><h1 style="font-size:22px">Lee Cooper field sales</h1><div id="who" class="row"></div></div><div id="hero"><p class="mut">Loading your team's data…</p></div></div></header>
+<main><div class="in" id="main"></div></main>
+<nav id="nav" aria-label="Sections"></nav>
+<dialog id="dlg"><form id="frm" novalidate></form></dialog>
+<div id="toast" role="status"></div>
+<script src="calc.js"></script>
+<script src="sample.js"></script>
+<script src="platform.js"></script>
+<script src="app.js"></script>
+</body></html>
